@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国精a一日本生产_日本制造工艺与品质标准_精密加工与匠心传承</title>
+<meta name="description" content="国精a一日本生产聚焦日本制造工艺与品质标准，介绍精密加工、匠心传承与严苛品控体系，呈现可信赖的日本生产理念与生活方式。">
+<meta name="keywords" content="国精a一日本生产,日本制造工艺,品质标准,精密加工,匠心传承">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#1b2430;
+  --ink-soft:#4a5563;
+  --brand:#1f5f8b;
+  --brand-deep:#154464;
+  --brand-light:#e8f2f8;
+  --accent:#c8873f;
+  --line:#d9e2e9;
+  --bg:#f6f9fb;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(27,36,48,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;transition:color .25s;}
+a:hover,a:focus{color:var(--accent);outline:none;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;font-weight:700;letter-spacing:.01em;}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);}
+h2{font-size:clamp(1.35rem,2.6vw,1.9rem);}
+h3{font-size:clamp(1.05rem,1.8vw,1.25rem);}
+p{margin:0 0 1em;color:var(--ink-soft);}
+.container{width:min(1160px,92vw);margin:0 auto;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;gap:1rem;padding:.7rem 0;}
+.logo{
+  font-size:1.12rem;font-weight:800;color:var(--brand-deep);
+  letter-spacing:.02em;white-space:nowrap;
+}
+.logo span{color:var(--accent);}
+.main-nav{margin-left:auto;}
+.nav-list{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;}
+.nav-list a{font-size:.94rem;color:var(--ink);position:relative;padding:.2rem 0;}
+.nav-list a::after{
+  content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
+  background:var(--accent);transition:width .25s;
+}
+.nav-list a:hover::after,.nav-list a:focus::after,.nav-list a.active::after{width:100%;}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--brand-light);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:1rem;color:var(--brand-deep);cursor:pointer;
+}
+.nav-toggle:hover{background:#d8e9f3;}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#15324a 0%,#1f5f8b 52%,#2b7fa8 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(200,135,63,.35),transparent 46%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;padding:3.6rem 0 3.2rem;}
+.hero h1{color:#fff;}
+.hero h1 em{font-style:normal;color:#f3c78a;}
+.hero p{color:#d6e6f0;max-width:38em;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem;}
+.hero-tags span{
+  font-size:.8rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.3rem .75rem;border-radius:999px;color:#eaf4fa;
+}
+.hero-figure{border-radius:18px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.28);}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+.hero-stats{display:flex;gap:1.6rem;margin-top:1.6rem;flex-wrap:wrap;}
+.hero-stats div strong{display:block;font-size:1.5rem;color:#fff;}
+.hero-stats div span{font-size:.82rem;color:#bdd6e4;}
+
+/* section base */
+section{padding:3.2rem 0;}
+.section-alt{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.sec-head{max-width:46em;margin-bottom:2rem;}
+.sec-head .kicker{
+  display:inline-block;font-size:.8rem;letter-spacing:.18em;color:var(--accent);
+  font-weight:700;margin-bottom:.5rem;text-transform:uppercase;
+}
+.sec-head p{margin-bottom:0;}
+
+/* overview grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.3rem;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(27,36,48,.13);border-color:#bcd5e4;}
+.card h3{color:var(--brand-deep);margin-bottom:.4rem;}
+.card .num{font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.12em;}
+.card p{margin-bottom:0;font-size:.95rem;}
+
+/* feature list with image */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center;}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:16/11;object-fit:cover;}
+.checklist{list-style:none;margin:0;padding:0;}
+.checklist li{position:relative;padding-left:1.7rem;margin-bottom:.85rem;color:var(--ink-soft);}
+.checklist li::before{
+  content:"";position:absolute;left:0;top:.62em;width:.6rem;height:.6rem;border-radius:50%;
+  background:var(--brand);box-shadow:0 0 0 3px var(--brand-light);
+}
+.checklist strong{color:var(--ink);}
+
+/* process steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:step;}
+.step{
+  counter-increment:step;background:var(--white);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.2rem;position:relative;
+}
+.step::before{
+  content:counter(step,decimal-leading-zero);
+  font-size:.78rem;font-weight:800;color:var(--accent);letter-spacing:.1em;
+}
+.step h3{font-size:1rem;margin:.5rem 0 .35rem;color:var(--brand-deep);}
+.step p{font-size:.9rem;margin:0;}
+
+/* filter + cards */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem;}
+.chip{
+  border:1px solid var(--line);background:var(--white);color:var(--ink-soft);
+  padding:.42rem 1rem;border-radius:999px;cursor:pointer;font-size:.88rem;
+  transition:all .22s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.news-card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;
+}
+.news-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(27,36,48,.12);}
+.news-card img{aspect-ratio:16/9;object-fit:cover;width:100%;}
+.news-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;flex:1;}
+.news-body .cat{font-size:.75rem;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:.35rem;}
+.news-body h3{font-size:1.02rem;color:var(--brand-deep);margin-bottom:.4rem;}
+.news-body p{font-size:.9rem;flex:1;margin-bottom:.9rem;}
+.news-actions{display:flex;gap:.6rem;align-items:center;border-top:1px dashed var(--line);padding-top:.75rem;}
+.mini-btn{
+  border:none;background:var(--brand-light);color:var(--brand-deep);
+  padding:.32rem .72rem;border-radius:8px;font-size:.8rem;cursor:pointer;transition:background .2s,color .2s;
+}
+.mini-btn:hover{background:#d3e7f2;}
+.mini-btn.liked{background:var(--accent);color:#fff;}
+.mini-btn.saved{background:var(--brand-deep);color:#fff;}
+.hidden-card{display:none;}
+
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:var(--white);margin-bottom:.8rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.15rem;
+  font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;
+}
+.faq-q:hover{background:#f2f8fb;}
+.faq-q .ind{color:var(--accent);font-weight:800;transition:transform .25s;}
+.faq-item.open .faq-q .ind{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 1.15rem;}
+.faq-a p{padding-bottom:1rem;margin:0;font-size:.94rem;}
+.faq-item.open .faq-a{max-height:320px;}
+
+/* footer */
+.site-footer{background:var(--brand-deep);color:#c7dbe8;padding:2.6rem 0 1.6rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem;}
+.site-footer p{color:#a9c6d7;font-size:.9rem;}
+.site-footer a{color:#c7dbe8;font-size:.9rem;}
+.site-footer a:hover{color:#f3c78a;}
+.footer-links{list-style:none;margin:0;padding:0;}
+.footer-links li{margin-bottom:.45rem;}
+.copyright{border-top:1px solid rgba(255,255,255,.15);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#9ebace;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;}
+
+/* toast + back top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:10px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:all .3s;z-index:99;box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.back-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--white);color:var(--brand-deep);font-size:1.1rem;
+  cursor:pointer;box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:all .3s;z-index:60;
+}
+.back-top.show{opacity:1;visibility:visible;}
+.back-top:hover{background:var(--brand);color:#fff;}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:2.8rem 0;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+  .news-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:720px){
+  .nav-toggle{display:inline-block;}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:var(--white);
+    border-bottom:1px solid var(--line);display:none;box-shadow:var(--shadow);
+  }
+  .main-nav.open{display:block;}
+  .nav-list{flex-direction:column;gap:0;padding:.4rem 0;}
+  .nav-list li{border-top:1px solid var(--line);}
+  .nav-list a{display:block;padding:.8rem 6vw;}
+  .nav-list a::after{display:none;}
+  .grid-3,.steps,.news-grid,.split{grid-template-columns:1fr;}
+  .split{gap:1.4rem;}
+  .hero-stats{gap:1.1rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  section{padding:2.4rem 0;}
+  .copyright{flex-direction:column;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top">国精<span>a一</span>日本生产</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul class="nav-list">
+        <li><a href="#about">品牌理念</a></li>
+        <li><a href="#craft">工艺体系</a></li>
+        <li><a href="#process">生产流程</a></li>
+        <li><a href="#insight">行业观察</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-label="品牌首屏">
+    <div class="container hero-inner">
+      <div>
+        <h1>国精a一日本生产<em>，以匠心定义品质标准</em></h1>
+        <p>国精a一日本生产所代表的，是对细节近乎固执的坚持。从原料筛选到成品出厂，每一道工序都在日本完成，以稳定的精密加工能力与严苛品控体系，让"日本生产"成为可被验证的品质承诺。</p>
+        <div class="hero-tags">
+          <span>精密加工</span>
+          <span>匠心传承</span>
+          <span>严苛品控</span>
+          <span>稳定交付</span>
+        </div>
+        <div class="hero-stats">
+          <div><strong>36</strong><span>道核心工序</span></div>
+          <div><strong>0.02mm</strong><span>加工公差控制</span></div>
+          <div><strong>100%</strong><span>出厂全检</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80" alt="国精a一日本生产车间内工程师专注操作精密设备的场景" loading="eager" width="900" height="675">
+      </figure>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">Brand Philosophy</span>
+        <h2 id="about-title">国精a一日本生产的品牌底色</h2>
+        <p>国精a一日本生产并非一句简单的产地标注，它背后是一整套围绕人、设备与时间的协作方式。我们相信，真正好的产品来自对过程的尊重，而不是对结果的侥幸。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <span class="num">01</span>
+          <h3>以人为核心的技艺</h3>
+          <p>在日本生产现场，熟练工匠的判断力仍是不可替代的资产。国精a一日本生产强调"人机协同"，让经验丰富的技师在关键节点做最终确认，把机器的一致性延伸为可感知的完成度。</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">02</span>
+          <h3>可追溯的品质链路</h3>
+          <p>从原材料批次到成品编号，国精a一日本生产建立完整记录。任何一件产品都能回溯到具体工序与操作者，让品质问题在出现之前被拦截，而不是在售后被动修补。</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">03</span>
+          <h3>克制的设计语言</h3>
+          <p>日本生产的美学往往藏在看不见的地方。国精a一日本生产在结构、接缝与触感上做减法，把复杂度留在制造端，把简洁与耐用交给使用者。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Craft -->
+  <section id="craft" class="section-alt" aria-labelledby="craft-title">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">Craft System</span>
+        <h2 id="craft-title">工艺体系：日本生产的四重保障</h2>
+        <p>国精a一日本生产将品质拆解为可执行的标准，从材料、加工、检测到包装，每一环都有明确的责任边界与验收尺度。</p>
+      </div>
+      <div class="split">
+        <figure style="margin:0" class="reveal">
+          <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=880&q=80" alt="日本生产精密加工设备与金属零件细节特写" loading="lazy" width="880" height="605">
+        </figure>
+        <div class="reveal">
+          <ul class="checklist">
+            <li><strong>材料筛选：</strong>国精a一日本生产对来料进行成分与批次核验，不合格材料在入库环节即被隔离。</li>
+            <li><strong>精密加工：</strong>关键尺寸控制在微米级区间，设备按周期校准，减少长期偏差累积。</li>
+            <li><strong>多重检测：</strong>过程抽检与成品全检并行，外观、尺寸、功能三项指标同步记录。</li>
+            <li><strong>包装交付：</strong>防护方案按运输环境定制，确保抵达时仍保持出厂状态。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" aria-labelledby="process-title">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">Production Flow</span>
+        <h2 id="process-title">从图纸到出厂的生产流程</h2>
+        <p>一个产品要经过怎样的路径，才能被称作国精a一日本生产的成品？我们用四个阶段来回答。</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <h3>需求对齐</h3>
+          <p>与使用方确认场景、尺寸与耐久要求，形成书面规格，避免后期反复。</p>
+        </div>
+        <div class="step reveal">
+          <h3>打样验证</h3>
+          <p>小批量试制，检验工艺可行性与装配手感，收敛参数后再进入正式生产。</p>
+        </div>
+        <div class="step reveal">
+          <h3>量产控制</h3>
+          <p>按标准作业流程推进，关键工位设卡点，异常即时停线复盘。</p>
+        </div>
+        <div class="step reveal">
+          <h3>出厂确认</h3>
+          <p>全检完成后编号入库，附检测记录随产品一同交付。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Insight / news -->
+  <section id="insight" class="section-alt" aria-labelledby="insight-title">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">Industry Insight</span>
+        <h2 id="insight-title">行业观察与品牌动态</h2>
+        <p>围绕国精a一日本生产，我们持续记录工艺演进、品控实践与使用场景中的真实反馈，帮助读者理解"日本生产"背后的逻辑。</p>
+      </div>
+      <div class="filter-bar reveal" role="group" aria-label="内容筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="craft">工艺</button>
+        <button class="chip" data-filter="quality">品控</button>
+        <button class="chip" data-filter="life">场景</button>
+      </div>
+      <div class="news-grid" id="newsGrid">
+        <article class="news-card reveal" data-cat="craft">
+          <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=760&q=80" alt="国精a一日本生产中工匠调试加工设备的近景" loading="lazy" width="760" height="428">
+          <div class="news-body">
+            <span class="cat">工艺</span>
+            <h3>微米级公差如何稳定复现</h3>
+            <p>国精a一日本生产的加工稳定性，来自设备校准与工艺参数固化。当变量被逐个收敛，品质就不再依赖运气。</p>
+            <div class="news-actions">
+              <button class="mini-btn like-btn" aria-pressed="false">♡ 点赞 <span class="like-count">128</span></button>
+              <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="news-card reveal" data-cat="quality">
+          <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=760&q=80" alt="检测台上对日本生产成品进行尺寸与外观检查" loading="lazy" width="760" height="428">
+          <div class="news-body">
+            <span class="cat">品控</span>
+            <h3>全检与抽检的边界在哪里</h3>
+            <p>国精a一日本生产坚持成品全检，同时对过程做高频抽检。两者并非重复，而是覆盖不同风险的组合策略。</p>
+            <div class="news-actions">
+              <button class="mini-btn like-btn" aria-pressed="false">♡ 点赞 <span class="like-count">96</span></button>
+              <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="news-card reveal" data-cat="life">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=760&q=80" alt="使用日本生产理念打造的整洁工作与生活空间" loading="lazy" width="760" height="428">
+          <div class="news-body">
+            <span class="cat">场景</span>
+            <h3>耐用性如何改变使用习惯</h3>
+            <p>当一件物品可以陪伴更久，人们会更愿意维护它。国精a一日本生产把耐用视作一种温和的可持续表达。</p>
+            <div class="news-actions">
+              <button class="mini-btn like-btn" aria-pressed="false">♡ 点赞 <span class="like-count">153</span></button>
+              <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="news-card reveal" data-cat="craft">
+          <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=760&q=80" alt="日本生产团队围桌讨论工艺改进方案" loading="lazy" width="760" height="428">
+          <div class="news-body">
+            <span class="cat">工艺</span>
+            <h3>老师傅的经验如何被记录</h3>
+            <p>国精a一日本生产将隐性经验转为作业指导书，让技艺在团队间传递，而不是停留在个别人身上。</p>
+            <div class="news-actions">
+              <button class="mini-btn like-btn" aria-pressed="false">♡ 点赞 <span class="like-count">84</span></button>
+              <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="news-card reveal" data-cat="quality">
+          <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=760&q=80" alt="日本生产品控实验室中的检测仪器与记录表" loading="lazy" width="760" height="428">
+          <div class="news-body">
+            <span class="cat">品控</span>
+            <h3>数据记录带来的长期价值</h3>
+            <p>每一批检测数据都被归档。国精a一日本生产相信，可回溯的记录是品质改进最可靠的起点。</p>
+            <div class="news-actions">
+              <button class="mini-btn like-btn" aria-pressed="false">♡ 点赞 <span class="like-count">112</span></button>
+              <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="news-card reveal" data-cat="life">
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=760&q=80" alt="简洁有序的日本生活空间中摆放精致耐用器物" loading="lazy" width="760" height="428">
+          <div class="news-body">
+            <span class="cat">场景</span>
+            <h3>简洁不是因为少，而是因为准</h3>
+            <p>国精a一日本生产在结构中做减法，让产品在日常使用里保持安静，把注意力还给生活本身。</p>
+            <div class="news-actions">
+              <button class="mini-btn like-btn" aria-pressed="false">♡ 点赞 <span class="like-count">139</span></button>
+              <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">关于国精a一日本生产的常见问答</h2>
+        <p>以下是读者最常提出的几个问题，帮助您更清晰地理解日本生产与品质标准之间的关系。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">国精a一日本生产中的"日本生产"具体指什么？<span class="ind">+</span></button>
+          <div class="faq-a"><p>指核心制造环节在日本工厂内完成，包括关键加工、装配与出厂检测，而非仅在日本进行包装或贴标。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">如何保证不同批次之间的品质一致？<span class="ind">+</span></button>
+          <div class="faq-a"><p>国精a一日本生产通过参数固化、设备周期校准与过程抽检来压缩波动，并保留每批次的检测记录以便对照。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">日本生产的周期通常需要多久？<span class="ind">+</span></button>
+          <div class="faq-a"><p>视规格复杂度而定，常规流程包含打样验证与量产控制两个阶段。我们倾向于把时间花在前端，减少返工。</p></div>
+        </div>
+        <div class="faq-item reveal">
+          <button class="faq-q" aria-expanded="false">是否提供检测记录供查阅？<span class="ind">+</span></button>
+          <div class="faq-a"><p>可以。交付时会随附对应批次的检测摘要，如需更完整的工序记录，可提前说明。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section-alt" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">Contact</span>
+        <h2 id="contact-title">与国精a一日本生产团队沟通</h2>
+        <p>无论是工艺咨询、样品需求还是合作洽谈，我们都愿意用一次具体的对话来回应。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card reveal">
+          <h3>工艺咨询</h3>
+          <p>描述您的使用场景与关键指标，我们会给出可执行的工艺建议与预期周期。</p>
+        </article>
+        <article class="card reveal">
+          <h3>样品体验</h3>
+          <p>支持小批量样品寄送，便于在真实环境中评估日本生产的完成度与手感。</p>
+        </article>
+        <article class="card reveal">
+          <h3>合作洽谈</h3>
+          <p>欢迎长期合作，我们更看重稳定节奏下的持续改进，而非短期冲量。</p>
+        </article>
+      </div>
+      <div style="margin-top:1.6rem" class="reveal">
+        <button class="mini-btn" id="copyLink" style="padding:.5rem 1rem">复制本页链接</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>国精a一日本生产</h3>
+        <p>以日本生产的工艺标准与品控体系，呈现经得起时间检验的制造品质。我们关注过程，也关注产品被使用时的真实感受。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul class="footer-links">
+          <li><a href="#about">品牌理念</a></li>
+          <li><a href="#craft">工艺体系</a></li>
+          <li><a href="#process">生产流程</a></li>
+          <li><a href="#insight">行业观察</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关键词</h3>
+        <ul class="footer-links">
+          <li><a href="#craft">日本制造工艺</a></li>
+          <li><a href="#insight">品质标准</a></li>
+          <li><a href="#process">精密加工</a></li>
+          <li><a href="#about">匠心传承</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 国精a一日本生产 · 保留所有权利</span>
+      <span>本页内容用于展示日本生产理念与工艺标准</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "国精a一日本生产",
+  "description": "国精a一日本生产聚焦日本制造工艺与品质标准，涵盖精密加工、匠心传承与严苛品控体系。",
+  "url": "https://example.com",
+  "foundingDate": "2012",
+  "areaServed": "CN",
+  "knowsAbout": ["日本制造工艺","品质标准","精密加工","匠心传承"]
+}
+</script>
+
+<script>
+(function(){
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1900);
+  }
+
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制到剪贴板'); }, function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      showToast('链接已就绪：' + url);
+    }
+  });
+
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.like-count');
+      var n = parseInt(countEl.textContent, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      countEl.textContent = liked ? n + 1 : n - 1;
+      btn.innerHTML = (liked ? '♥ 已赞 <span class="like-count">' + (liked ? n+1 : n-1) + '</span>' : '♡ 点赞 <span class="like-count">' + n + '</span>');
+      btn.classList.toggle('liked', liked);
+      showToast(liked ? '感谢点赞支持' : '已取消点赞');
+    });
+  });
+
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#newsGrid .news-card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.getAttribute('data-filter');
+      cards.forEach(function(card){
+        var match = (f === 'all' || card.getAttribute('data-cat') === f);
+        card.classList.toggle('hidden-card', !match);
+      });
+    });
+  });
+
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ backTop.classList.add('show'); }
+    else { backTop.classList.remove('show'); }
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var sections = document.querySelectorAll('main section[id]');
+  var navLinks = document.querySelectorAll('.nav-list a');
+  window.addEventListener('scroll', function(){
+    var pos = window.scrollY + 140;
+    sections.forEach(function(sec){
+      if(pos >= sec.offsetTop && pos < sec.offsetTop + sec.offsetHeight){
+        navLinks.forEach(function(l){
+          l.classList.toggle('active', l.getAttribute('href') === '#' + sec.id);
+        });
+      }
+    });
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
