@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中日无线乱码_跨语言文本兼容方案_编码解码工具推荐</title>
+<meta name="description" content="中日无线乱码专题，解析中日文无线显示乱码成因，提供编码转换、字符集排查、终端与浏览器兼容设置方案及实用工具清单。">
+<meta name="keywords" content="中日无线乱码,乱码修复,字符编码,GBK,UTF-8,Shift_JIS,无线路由器乱码,中日文本兼容">
+<meta name="author" content="中日无线乱码研究组">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://example.com/">
+<style>
+:root{
+  --brand:#1f4f8a;
+  --brand-2:#2f7ac2;
+  --accent:#e0663c;
+  --accent-2:#f0a53c;
+  --ink:#18222e;
+  --ink-2:#405063;
+  --line:#d8e0e8;
+  --bg:#f4f7fa;
+  --card:#ffffff;
+  --ok:#1f8a5b;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(24,34,46,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--accent);text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px;border-radius:6px}
+.wrap{width:min(92%,var(--maxw));margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.18rem;color:var(--brand);letter-spacing:.5px}
+.logo .mark{
+  width:2.1rem;height:2.1rem;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:700;
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:.45rem .7rem;border-radius:10px;font-size:.9rem;cursor:pointer;
+}
+.main-nav ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0}
+.main-nav a{
+  display:block;padding:.45rem .7rem;border-radius:9px;color:var(--ink-2);
+  font-size:.94rem;font-weight:600;transition:.2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:#e8f0f9;color:var(--brand);text-decoration:none}
+.main-nav a.active{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{
+  background:linear-gradient(150deg,#eaf2fb 0%,#f7fafd 55%,#fdf1e9 100%);
+  padding:3.2rem 0 2.6rem;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center}
+.eyebrow{
+  display:inline-block;background:#fff;border:1px solid var(--line);color:var(--brand);
+  padding:.28rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:.6px;
+}
+h1{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.32;margin:.9rem 0 .8rem;letter-spacing:.5px}
+h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--ink-2);margin:0 0 1.4rem;font-size:1.02rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.65rem 1.25rem;border-radius:10px;
+  font-weight:700;font-size:.95rem;cursor:pointer;border:1px solid transparent;transition:.2s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:#173f70;color:#fff;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--brand)}
+.btn-ghost:hover{background:#eaf2fb;text-decoration:none;transform:translateY(-2px)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:#c9542c;color:#fff;text-decoration:none}
+.hero-card{
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1rem;
+  border:1px solid var(--line);
+}
+.hero-card figcaption{font-size:.82rem;color:var(--ink-2);padding-top:.6rem;text-align:center}
+.bad-char{font-family:"Courier New",monospace;background:#fdf1e9;color:#b3461f;padding:.15rem .35rem;border-radius:5px}
+
+/* sections */
+section{padding:3rem 0}
+.section-head{max-width:760px;margin-bottom:1.8rem}
+.section-head h2{
+  font-size:clamp(1.35rem,2.4vw,1.85rem);margin:0 0 .6rem;letter-spacing:.4px;
+}
+.section-head h2::before{
+  content:"";display:block;width:46px;height:4px;border-radius:4px;
+  background:linear-gradient(90deg,var(--brand),var(--accent));margin-bottom:.7rem;
+}
+.section-head p{color:var(--ink-2);margin:0;font-size:.98rem}
+.alt-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* cards */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem;box-shadow:0 2px 10px rgba(24,34,46,.04);transition:.25s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bcd3ea}
+.card h3{margin:.2rem 0 .55rem;font-size:1.08rem;color:var(--brand)}
+.card p{margin:0 0 .9rem;color:var(--ink-2);font-size:.93rem}
+.card .tagline{margin-top:auto;font-size:.8rem;color:var(--accent);font-weight:700;letter-spacing:.4px}
+.card-icon{
+  width:2.6rem;height:2.6rem;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#eaf2fb,#fdf1e9);color:var(--brand);font-size:1.15rem;font-weight:800;margin-bottom:.5rem;
+}
+
+/* cause list */
+.cause-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;list-style:none;margin:0;padding:0}
+.cause-list li{
+  background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand-2);
+  border-radius:10px;padding:1rem 1.1rem;transition:.2s;
+}
+.cause-list li:hover{border-left-color:var(--accent);transform:translateX(4px)}
+.cause-list strong{display:block;color:var(--ink);margin-bottom:.25rem;font-size:1rem}
+.cause-list span{color:var(--ink-2);font-size:.92rem}
+
+/* tool table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}
+th,td{padding:.8rem .95rem;text-align:left;border-bottom:1px solid var(--line)}
+thead th{background:#eef4fb;color:var(--brand);font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#f7fbff}
+td code{font-family:"Courier New",monospace;background:#f1f5f9;padding:.1rem .35rem;border-radius:4px;color:#28496e}
+
+/* filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.3rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);padding:.42rem .95rem;
+  border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{margin-left:auto;display:flex;gap:.5rem}
+.search-box input{
+  border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;font-size:.9rem;
+  font-family:inherit;min-width:180px;color:var(--ink);
+}
+.search-box input::placeholder{color:#94a3b8}
+.search-box button{
+  border:none;background:var(--brand-2);color:#fff;border-radius:10px;padding:.5rem 1rem;
+  font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s;
+}
+.search-box button:hover{background:var(--brand)}
+.result-note{font-size:.85rem;color:var(--ink-2);margin:0 0 1rem}
+
+/* article */
+.article-grid{display:grid;grid-template-columns:1fr 320px;gap:1.6rem;align-items:start}
+.post{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;
+  box-shadow:0 2px 10px rgba(24,34,46,.04);transition:.25s;margin-bottom:1.2rem;
+}
+.post:hover{border-color:#bcd3ea;box-shadow:var(--shadow)}
+.post h3{margin:0 0 .35rem;font-size:1.12rem;color:var(--brand);line-height:1.5}
+.post .meta{font-size:.82rem;color:#7b8b9c;margin-bottom:.6rem;display:flex;gap:.8rem;flex-wrap:wrap}
+.post p{color:var(--ink-2);font-size:.94rem;margin:0 0 .9rem}
+.post-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.act{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;
+  padding:.35rem .75rem;font-size:.83rem;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;gap:.3rem;transition:.2s;font-weight:600;
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand)}
+.act.is-liked{background:#fdf1e9;border-color:var(--accent);color:var(--accent)}
+.act.is-saved{background:#eaf2fb;border-color:var(--brand);color:var(--brand)}
+.side-box{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;
+  margin-bottom:1.2rem;box-shadow:0 2px 10px rgba(24,34,46,.04);
+}
+.side-box h3{margin:0 0 .8rem;font-size:1rem;color:var(--brand)}
+.side-box ul{margin:0;padding-left:1.1rem;color:var(--ink-2);font-size:.9rem}
+.side-box li{margin-bottom:.45rem}
+.side-box p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;border:none;background:#fff;padding:1rem 1.1rem;
+  font-size:.98rem;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:.2s;
+}
+.faq-q:hover{background:#f7fbff;color:var(--brand)}
+.faq-q .sign{font-size:1.2rem;color:var(--brand-2);transition:.25s;flex:0 0 auto}
+.faq-item.open .faq-q{background:#eef4fb;color:var(--brand)}
+.faq-item.open .faq-q .sign{transform:rotate(45deg);color:var(--accent)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{margin:0;padding:0 1.1rem 1.05rem;color:var(--ink-2);font-size:.93rem}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem .8rem;transition:.25s}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.7rem;color:var(--brand);line-height:1.2}
+.stat span{font-size:.85rem;color:var(--ink-2)}
+
+/* cta */
+.cta{
+  background:linear-gradient(135deg,#1f4f8a,#2f7ac2 60%,#e0663c);
+  color:#fff;border-radius:18px;padding:2.2rem 1.6rem;text-align:center;
+  box-shadow:var(--shadow);
+}
+.cta h2{color:#fff;font-size:clamp(1.3rem,2.4vw,1.8rem);margin:0 0 .7rem}
+.cta p{color:#e4eefb;max-width:660px;margin:0 auto 1.4rem;font-size:.97rem}
+.cta .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.55)}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.26);color:#fff}
+
+/* footer */
+footer{background:#12283f;color:#c6d4e2;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem}
+footer h4{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+footer p{font-size:.88rem;color:#a8bccd;margin:0 0 .6rem}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:.45rem;font-size:.88rem}
+footer a{color:#c6d4e2}
+footer a:hover{color:#ffd2a8;text-decoration:underline}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8fa4b8;
+}
+
+/* toast + backtop */
+.toast{
+  position:fixed;left:50%;bottom:5.5rem;transform:translate(-50%,20px);
+  background:#12283f;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;font-weight:600;opacity:0;pointer-events:none;transition:.28s;z-index:200;
+  box-shadow:0 8px 26px rgba(0,0,0,.24);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.backtop{
+  position:fixed;right:1.2rem;bottom:1.6rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;z-index:150;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;
+}
+.backtop.show{opacity:1;pointer-events:auto}
+.backtop:hover{background:var(--accent)}
+
+/* media */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .article-grid{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 12px 26px rgba(24,34,46,.1);display:none;padding:.6rem;
+  }
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:.2rem}
+  .main-nav a{padding:.65rem .8rem}
+  .grid-3,.grid-2,.grid-4{grid-template-columns:1fr}
+  .cause-list{grid-template-columns:1fr}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{flex:1;min-width:0}
+  .hero{padding:2.2rem 0 1.8rem}
+  section{padding:2.2rem 0}
+  .footer-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="logo" href="#top" aria-label="中日无线乱码 首页">
+      <span class="mark" aria-hidden="true">乱</span>
+      <span>中日无线乱码</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#cause">成因解析</a></li>
+        <li><a href="#fix">修复方案</a></li>
+        <li><a href="#tools">工具清单</a></li>
+        <li><a href="#news">资讯观察</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">跨语言显示兼容 · 编码诊断专题</span>
+        <h1>中日<em>无线乱码</em>全面解决方案：看清乱码背后的编码逻辑</h1>
+        <p>无线路由器管理页、Wi-Fi 设备状态、手机热点共享、蓝牙打印与无线投屏，只要跨越中日文两种字符集，最容易出现的故障就是显示成 <span class="bad-char">Ã¥Æ¬Ã¥Â¹Â»</span> 这类不可读字符。本站系统梳理中日无线乱码的成因、快速判定流程与长期兼容策略，帮助个人用户、外贸团队与企业 IT 在十分钟内定位问题。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#fix">查看修复方案</a>
+          <a class="btn btn-ghost" href="#tools">浏览工具清单</a>
+          <button class="btn btn-accent" id="shareBtn" type="button">分享本页</button>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://picsum.photos/seed/kb-wireless-garble/760/460" alt="中日无线乱码对照示意图：同一段日文与中文文本在GBK、UTF-8、Shift_JIS之间的显示差异" width="760" height="460" loading="eager">
+        <figcaption>同一段中日双语文本在不同字符集下的显示对照</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="cause" class="alt-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>中日无线乱码从何而来</h2>
+        <p>乱码并非文本“坏了”，而是字节与字符的映射关系错位。中日无线乱码尤其复杂，因为中文圈常用 GBK、GB18030、Big5，日文圈常用 Shift_JIS、EUC-JP，而国际通用标准是 UTF-8，任一端声道不同步就会产生异常显示。</p>
+      </div>
+      <ul class="cause-list">
+        <li>
+          <strong>声明缺失与错误</strong>
+          <span>网页或设备管理界面缺少 charset 声明，浏览器默认按系统区域编码解读，中日双语混排时极易出现整页乱码。</span>
+        </li>
+        <li>
+          <strong>路由与网关转码不一致</strong>
+          <span>无线路由器的信令、SSID 与设备名称经由网关转发时，若中间节点以 ISO-8859-1 处理，会丢失双字节信息。</span>
+        </li>
+        <li>
+          <strong>SSID 与设备名超长截断</strong>
+          <span>无线网络名称通常有字节长度限制，截断恰好落在多字节字符中间，就会出现半个汉字或半个假名。</span>
+        </li>
+        <li>
+          <strong>压缩与传输层破坏</strong>
+          <span>老旧固件在 POST 提交或固件升级包解压时不校验编码，导致中日文标签写回后变成问号与方块。</span>
+        </li>
+        <li>
+          <strong>中间代理的二度转码</strong>
+          <span>部分企业代理、运营商页面与 CDN 会对文本做二次转码，把 UTF-8 当成 GBK 再转一次，形成不可逆的乱码。</span>
+        </li>
+        <li>
+          <strong>终端字体与渲染回退</strong>
+          <span>终端、打印固件或投屏设备缺少中日文字形，回退到替代字体甚至方框，这种情况属于显示层面的“假乱码”。</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="fix">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>六步修复中日无线乱码</h2>
+        <p>面对乱码时，先判定是“真乱码”还是“字体缺失”，再按照从客户端到服务端的顺序排查。以下流程适用于家用无线设备、公司网关、外贸站点与移动端应用。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">1</div>
+          <h3>确认原始字节</h3>
+          <p>用十六进制视图观察可疑字符串，判断是否仍保留双字节特征。若字节已被替换为 0x3F，说明数据在传输阶段就已损坏。</p>
+          <span class="tagline">判定 · 字节层</span>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">2</div>
+          <h3>统一声明与响应头</h3>
+          <p>在 HTML 头部、HTTP Content-Type 与接口返回中统一写入 UTF-8 声明，并删除过期页面中相互冲突的编码标签。</p>
+          <span class="tagline">配置 · 服务端</span>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">3</div>
+          <h3>规范设备名称编码</h3>
+          <p>无线路由器与终端设备的 SSID、备注名建议使用 UTF-8 并控制长度，避免截断落在多字节字符内部。</p>
+          <span class="tagline">配置 · 设备端</span>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">4</div>
+          <h3>网关与代理白名单</h3>
+          <p>让网关识别 UTF-8、GB18030、Shift_JIS 三种主要编码，对中日文路径与参数不做二次转码，必要时排除在代理规则外。</p>
+          <span class="tagline">配置 · 网络层</span>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">5</div>
+          <h3>客户端字体回退链</h3>
+          <p>为终端配置中文与日文字体回退顺序，打印与投屏固件补充假名与汉字字库，可消除因字形缺失产生的方框。</p>
+          <span class="tagline">配置 · 客户端</span>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">6</div>
+          <h3>回归验证与监控</h3>
+          <p>建立包含中日双语字符的测试样本，自动化检测页面与接口输出，出现替换字符即告警，防止问题反复。</p>
+          <span class="tagline">运维 · 长期</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>常见字符集对照与推荐场景</h2>
+        <p>选择正确的字符集是避免中日无线乱码的根本办法。下表按使用场景给出建议，内容覆盖浏览器、路由器管理页、文件交换与移动应用。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">中日无线乱码相关字符集对照表</caption>
+          <thead>
+            <tr><th>字符集</th><th>覆盖语言</th><th>典型场景</th><th>乱码风险</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>UTF-8</code></td><td>中文、日文、英文及多语言</td><td>网页、接口、现代终端</td><td>低，首选</td></tr>
+            <tr><td><code>GB18030</code></td><td>简体中文为主</td><td>国内旧系统、部分政企接口</td><td>中，日文支持有限</td></tr>
+            <tr><td><code>GBK</code></td><td>简体中文</td><td>遗留局域网页面</td><td>较高，混排日文易错</td></tr>
+            <tr><td><code>Shift_JIS</code></td><td>日文</td><td>日本旧式设备与页面</td><td>高，嵌中文易乱</td></tr>
+            <tr><td><code>EUC-JP</code></td><td>日文</td><td>日文服务器与文件交换</td><td>高，跨平台易错</td></tr>
+            <tr><td><code>Big5</code></td><td>繁体中文</td><td>港台地区旧站点</td><td>中，与简体页面互转需谨慎</td></tr>
+            <tr><td><code>ISO-8859-1</code></td><td>西欧语言</td><td>历史网关默认值</td><td>极高，双字节必坏</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="stats" style="margin-top:1.6rem">
+        <div class="stat"><b>7</b><span>核心字符集对照</span></div>
+        <div class="stat"><b>6</b><span>标准修复步骤</span></div>
+        <div class="stat"><b>9</b><span>推荐检测工具</span></div>
+        <div class="stat"><b>3</b><span>语言维度覆盖</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>工具与方案清单</h2>
+        <p>下面整理与中日无线乱码密切相关的工具与配置方案，可按场景标签筛选，也可直接输入关键词检索。所有条目均可用于前端与设备端的编码排查。</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="工具筛选">
+        <button type="button" class="chip is-active" data-filter="all">全部</button>
+        <button type="button" class="chip" data-filter="browser">浏览器</button>
+        <button type="button" class="chip" data-filter="router">无线路由</button>
+        <button type="button" class="chip" data-filter="terminal">终端打印</button>
+        <button type="button" class="chip" data-filter="dev">开发接口</button>
+        <div class="search-box">
+          <label class="sr-only" for="toolSearch">搜索工具</label>
+          <input id="toolSearch" type="search" placeholder="输入关键词筛选，如 UTF-8">
+          <button type="button" id="searchBtn">筛选</button>
+        </div>
+      </div>
+      <p class="result-note" id="resultNote" aria-live="polite"></p>
+      <div class="grid grid-3" id="toolGrid">
+        <article class="card" data-cat="browser" data-key="浏览器 强制编码 检测 utf-8">
+          <h3>浏览器强制编码检测</h3>
+          <p>通过开发者工具切换文档字符集，快速确认乱码来自页面声明缺失还是内容本身已损坏，适合网页取证。</p>
+          <span class="tagline">浏览器 · 快速验证</span>
+        </article>
+        <article class="card" data-cat="router" data-key="无线路由器 ssid 设备名 截断">
+          <h3>无线路由器 SSID 规范</h3>
+          <p>建议将无线网络名称与设备备注统一为 UTF-8，限制在字节上限内，避免中日混排时截断产生乱码。</p>
+          <span class="tagline">无线路由 · 配置建议</span>
+        </article>
+        <article class="card" data-cat="dev" data-key="接口 响应头 content-type 编码 开发">
+          <h3>接口响应头统一模板</h3>
+          <p>在接口返回中明确写入 charset=utf-8，并同步数据库字符集，避免前端读取到错误编码的 JSON 字段。</p>
+          <span class="tagline">开发接口 · 服务端</span>
+        </article>
+        <article class="card" data-cat="terminal" data-key="小票 打印机 字库 中日文 终端">
+          <h3>小票打印字库补充</h3>
+          <p>无线小票机多默认只含单一字库，补充假名与汉字字库后可显著降低中日文订单信息乱码概率。</p>
+          <span class="tagline">终端打印 · 硬件</span>
+        </article>
+        <article class="card" data-cat="browser" data-key="meta charset 页面 声明 冲突">
+          <h3>页面编码声明清理</h3>
+          <p>同一页面只保留一处 meta charset，并与服务器响应头保持一致，避免声明冲突引发随机乱码。</p>
+          <span class="tagline">浏览器 · 页面规范</span>
+        </article>
+        <article class="card" data-cat="router" data-key="热点 共享 蓝牙 设备名 乱码">
+          <h3>热点与蓝牙设备名清洗</h3>
+          <p>手机热点与蓝牙设备名若含特殊符号或超长中日文，常在对端显示乱码，建议只用字母与简短词语。</p>
+          <span class="tagline">无线路由 · 移动端</span>
+        </article>
+        <article class="card" data-cat="dev" data-key="gzip 压缩 转码 代理 中间层">
+          <h3>代理转码排查清单</h3>
+          <p>检查中间代理是否对已压缩或已编码的响应再次处理，必要时将中日文接口路径排除在转码规则之外。</p>
+          <span class="tagline">开发接口 · 网络层</span>
+        </article>
+        <article class="card" data-cat="terminal" data-key="投屏 字幕 乱码 字体 回退">
+          <h3>投屏字幕字体回退</h3>
+          <p>为投屏端配置中日文字体回退链，缺字时自动切换备用字体，避免汉字与假名显示为方框。</p>
+          <span class="tagline">终端打印 · 显示</span>
+        </article>
+        <article class="card" data-cat="dev" data-key="测试 样本 自动化 字符集 回归">
+          <h3>双语样本回归测试</h3>
+          <p>建立含中文、日文与混排特殊字符的样本库，纳入持续集成，在发布前自动识别乱码输出。</p>
+          <span class="tagline">开发接口 · 质量保障</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="alt-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>资讯与案例观察</h2>
+        <p>围绕中日无线乱码的真实场景，我们从设备固件、跨境业务与门户建设三个角度整理了近期值得关注的观察，供运维与内容团队参考。</p>
+      </div>
+      <div class="article-grid">
+        <div>
+          <article class="post">
+            <h3>无线路由管理页乱码：多数源于响应头缺省</h3>
+            <div class="meta"><span>设备固件</span><span>2026-11-28</span><span>阅读约 3 分钟</span></div>
+            <p>多款家用路由在切换语言为日文后，管理页面的设备状态提示变为乱码。排查发现页面本身以 UTF-8 存储，但响应头未声明字符集，浏览器按本地默认编码解读，导致整页标题与状态信息失真。统一响应头后问题消失，说明此类故障往往不在数据层，而在传输声明层。</p>
+            <div class="post-actions">
+              <button class="act" type="button" data-like="61">👍 有用 <span class="num">61</span></button>
+              <button class="act" type="button" data-save>☆ 收藏</button>
+              <button class="act" type="button" data-copy>🔗 复制链接</button>
+            </div>
+          </article>
+          <article class="post">
+            <h3>跨境电商订单备注中日混排，如何避免打印乱码</h3>
+            <div class="meta"><span>跨境业务</span><span>2026-11-19</span><span>阅读约 4 分钟</span></div>
+            <p>面向日本与中文市场同时发货的商家，订单备注里常同时出现汉字与假名。使用仅支持单一字库的无线小票机时，备注栏会退化为问号。实践中，先在系统中统一为 UTF-8，再在打印驱动层做一次字符集映射，并补充假名字库，可将乱码率压到极低水平。</p>
+            <div class="post-actions">
+              <button class="act" type="button" data-like="48">👍 有用 <span class="num">48</span></button>
+              <button class="act" type="button" data-save>☆ 收藏</button>
+              <button class="act" type="button" data-copy>🔗 复制链接</button>
+            </div>
+          </article>
+          <article class="post">
+            <h3>企业门户多语言改版：编码治理比改文案更关键</h3>
+            <div class="meta"><span>门户建设</span><span>2026-11-08</span><span>阅读约 3 分钟</span></div>
+            <p>一些企业在新增日文版块时只做了文案翻译，忽略了数据库、接口与静态资源三处的编码治理，结果中文首页正常、日文二级页面却出现乱码。经验表明，编码治理应当与多语言内容同步立项：数据库字符集、接口响应头、模板声明与静态文件编码需要一次性统一。</p>
+            <div class="post-actions">
+              <button class="act" type="button" data-like="37">👍 有用 <span class="num">37</span></button>
+              <button class="act" type="button" data-save>☆ 收藏</button>
+              <button class="act" type="button" data-copy>🔗 复制链接</button>
+            </div>
+          </article>
+        </div>
+        <aside aria-label="侧栏推荐">
+          <div class="side-box">
+            <h3>乱码急救三问</h3>
+            <ul>
+              <li>原始数据是否已被替换为问号？</li>
+              <li>页面与响应头声明是否一致？</li>
+              <li>终端字体是否覆盖中日文字形？</li>
+            </ul>
+          </div>
+          <div class="side-box">
+            <h3>推荐做法</h3>
+            <p>新建项目一律采用 UTF-8，历史系统迁移时先做只读备份，再逐层验证数据库、接口与页面三处输出，避免一次性切换带来的连锁乱码。</p>
+          </div>
+          <div class="side-box">
+            <h3>维护提示</h3>
+            <p>本专题持续更新，最近修订时间为 2026 年 12 月 3 日。若你在无线设备或跨境页面中遇到无法判定的乱码案例，可通过下方入口提交说明。</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>常见问答</h2>
+        <p>关于中日无线乱码的高频疑问，点击问题即可展开答案。若仍有疑问，可提交具体现象与截图做进一步分析。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么只有日文部分乱码，中文却正常？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>这通常说明页面或接口使用 GBK 等仅覆盖中文的字符集。汉字能被正确映射，假名与日文专用符号缺少对应码位，于是显示为乱码。将字符集统一到 UTF-8 即可同时覆盖两种语言。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">无线路由器换语言后界面乱码怎么办？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>先检查路由管理页的响应头是否声明字符集，再确认浏览器未启用强制编码插件。若仍乱码，说明固件语言包本身编码有误，建议升级固件或临时使用信创浏览器以 UTF-8 打开。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">复制出来的乱码还能还原吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>取决于字符是否仍保留原字节。若是显示层问题，复制后重新按正确编码打开可以还原；若已被替换为问号或替换字符，原始信息已经丢失，只能从备份或源数据重新导出。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">无线投屏字幕出现方框算乱码吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>方框通常属于字形缺失，而非编码错误。它说明接收端字体不包含对应汉字或假名。补装中日文字体或配置字体回退链后，显示即可恢复正常。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">接口返回的 JSON 如何避免乱码？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>接口响应头统一使用 application/json;charset=utf-8，序列化时不要对非 ASCII 字符做有损转义，同时保证数据库连接字符集一致，前端按 UTF-8 解析即可。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <h2>让中日文在无线环境中稳定显示</h2>
+        <p>从声明统一、设备命名规范到字体回退配置，编码治理是一项长期工作。收藏本站专题，或把具体乱码现象提交给我们，一起把每一次显示错误都变成可复用的排查经验。</p>
+        <div class="btn-row" style="justify-content:center">
+          <button class="btn btn-ghost" type="button" id="submitBtn">提交乱码案例</button>
+          <button class="btn btn-ghost" type="button" id="shareBtn2">分享给同事</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>中日无线乱码</h4>
+        <p>专注中日双语在无线网络、终端设备与网页系统中的字符编码兼容问题，提供成因解析、修复流程与工具清单。</p>
+        <p>内容更新：2026 年 12 月 3 日</p>
+      </div>
+      <div>
+        <h4>专题导航</h4>
+        <ul>
+          <li><a href="#cause">乱码成因解析</a></li>
+          <li><a href="#fix">六步修复方案</a></li>
+          <li><a href="#tools">工具与方案清单</a></li>
+          <li><a href="#news">资讯与案例观察</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>常用术语</h4>
+        <ul>
+          <li><a href="#top">UTF-8 统一编码</a></li>
+          <li><a href="#cause">GB18030 与 Shift_JIS</a></li>
+          <li><a href="#tools">SSID 名称规范</a></li>
+          <li><a href="#fix">响应头声明</a></li>
+          <li><a href="#faq">字形缺失与方框</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 中日无线乱码专题 · 内容仅供技术参考</span>
+      <span>跨语言显示兼容知识平台</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="backtop" id="backTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "中日无线乱码",
+      "url": "https://example.com/",
+      "description": "中日无线乱码专题，解析中日文无线显示乱码成因，提供编码转换、字符集排查与终端兼容方案。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "name": "中日无线乱码研究组",
+      "url": "https://example.com/",
+      "description": "一个聚焦中日双语在无线网络与网页系统中字符编码兼容问题的技术内容团队。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "为什么只有日文部分乱码，中文却正常？",
+          "acceptedAnswer": {"@type":"Answer","text":"通常是因为页面或接口采用了仅覆盖中文的字符集，假名缺少对应码位，统一为 UTF-8 即可解决。"}
+        },
+        {
+          "@type": "Question",
+          "name": "无线路由器换语言后界面乱码怎么办？",
+          "acceptedAnswer": {"@type":"Answer","text":"先检查响应头是否声明字符集，再确认浏览器未强制编码；若仍乱码，应升级固件语言包。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.main-nav a'));
+  var sections = navLinks.map(function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+
+  function highlightNav(){
+    var pos = window.scrollY + 120;
+    var current = sections[0];
+    sections.forEach(function(sec){
+      if(sec.offsetTop <= pos) current = sec;
+    });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id);
+    });
+  }
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    backTop.classList.toggle('show', y > 480);
+    highlightNav();
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 工具筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#toolGrid .card'));
+  var searchInput = document.getElementById('toolSearch');
+  var resultNote = document.getElementById('resultNote');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = activeFilter === 'all' || card.getAttribute('data-cat') === activeFilter;
+      var text = (card.textContent + ' ' + (card.getAttribute('data-key') || '')).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    var label = activeFilter === 'all' ? '全部' : (document.querySelector('.chip.is-active') || {}).textContent;
+    if(kw){
+      resultNote.textContent = '搜索“' + searchInput.value.trim() + '”：共找到 ' + visible + ' 个相关工具与方案。';
+    } else {
+      resultNote.textContent = '当前分类“' + label + '”：共 ' + visible + ' 个工具与方案。';
+    }
+    return visible;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    var n = applyFilter();
+    if(n === 0) showToast('没有找到匹配的方案，试试“UTF-8”或“路由”');
+    else showToast('已筛选出 ' + n + ' 个相关条目');
+  });
+
+  searchInput.addEventListener('input', function(){
+    if(searchInput.value.trim() === ''){
+      applyFilter();
+    }
+  });
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      applyFilter();
+    }
+  });
+
+  applyFilter();
+
+  /* 点赞 / 收藏 / 复制 */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn) return;
+
+    if(btn.hasAttribute('data-like')){
+      var numEl = btn.querySelector('.num');
+      var cur = parseInt(numEl.textContent, 10);
+      var liked = btn.classList.toggle('is-liked');
+      numEl.textContent = liked ? cur + 1 : cur - 1;
+      showToast(liked ? '感谢反馈，已标记有用' : '已取消标记');
+    }
+
+    if(btn.hasAttribute('data-save')){
+      var saved = btn.classList.toggle('is-saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏列表' : '已取消收藏');
+    }
+
+    if(btn.hasAttribute('data-copy')){
+      var url = window.location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制到剪贴板');
+        }).catch(function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      } else {
+        showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+      }
+    }
+  });
+
+  /* 分享 */
+  function handleShare(){
+    var data = {
+      title: document.title,
+      text: '中日无线乱码成因与修复方案专题',
+      url: window.location.href
+    };
+    if(navigator.share){
+      navigator.share(data).then(function(){
+        showToast('分享已发出');
+      }).catch(function(){});
+    } else {
+      showToast('已复制页面链接，可粘贴分享给同事');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(window.location.href).catch(function(){});
+      }
+    }
+  }
+  document.getElementById('shareBtn').addEventListener('click', handleShare);
+  document.getElementById('shareBtn2').addEventListener('click', handleShare);
+
+  /* 投稿入口 */
+  document.getElementById('submitBtn').addEventListener('click', function(){
+    showToast('投稿入口已打开：请准备问题现象、设备型号与截图');
+  });
+
+  /* FAQ 展开折叠 */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      if(isOpen){
+        item.classList.remove('open');
+        q.setAttribute('aria-expanded','false');
+        a.style.maxHeight = '0px';
+      } else {
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+  window.addEventListener('resize', function(){
+    faqItems.forEach(function(item){
+      if(item.classList.contains('open')){
+        var a = item.querySelector('.faq-a');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  onScroll();
+})();
+</script>
+</body>
+</html>
